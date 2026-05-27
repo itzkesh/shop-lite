@@ -25,29 +25,27 @@ onMounted(() => {
 <template>
   <div class="page">
     <div class="hero">
-      <h1>Modern E-Commerce Store</h1>
-      <p>Discover quality fashion and lifestyle products</p>
+      <h1>Modern Store</h1>
+      <p>Shop premium fashion products</p>
     </div>
 
     <div class="products">
       <div class="card" v-for="product in products" :key="product.id">
-        <div class="image-wrapper">
-          <img :src="product.productImage" :alt="product.name" />
-        </div>
+        <img :src="product.productImage" :alt="product.name" />
 
-        <div class="card-content">
+        <div class="content">
           <h2>{{ product.name }}</h2>
 
-          <div class="details">
-            <p class="price">${{ product.price }}</p>
+          <p class="price">${{ product.price }}</p>
 
-            <span class="stock">
-              {{ product.quantity }} in stock
-            </span>
-          </div>
+          <p class="stock">
+            {{ product.quantity }} Available
+          </p>
 
           <RouterLink :to="`/product/${product.id}`">
-            <button>View Product</button>
+            <button>
+              View Product
+            </button>
           </RouterLink>
         </div>
       </div>
@@ -56,127 +54,93 @@ onMounted(() => {
 </template>
 
 <style scoped>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
 }
 
-.page {
-  min-height: 100vh;
-  background: #f5f7fb;
-  padding: 40px;
+.page{
+  min-height:100vh;
+  background:#f3f4f6;
+  padding:40px;
 }
 
-.hero {
-  text-align: center;
-  margin-bottom: 50px;
+.hero{
+  text-align:center;
+  margin-bottom:50px;
 }
 
-.hero h1 {
-  font-size: 3rem;
-  color: #111827;
-  margin-bottom: 10px;
+.hero h1{
+  font-size:3rem;
+  margin-bottom:10px;
 }
 
-.hero p {
-  color: #6b7280;
-  font-size: 1.1rem;
+.hero p{
+  color:gray;
 }
 
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
 }
 
-.card {
-  background: white;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  transition: 0.3s ease;
+.card{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  transition:0.3s;
 }
 
-.card:hover {
-  transform: translateY(-8px);
+.card:hover{
+  transform:translateY(-5px);
 }
 
-.image-wrapper {
-  overflow: hidden;
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
 }
 
-.card img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  transition: 0.4s;
+.content{
+  padding:20px;
 }
 
-.card:hover img {
-  transform: scale(1.05);
+.content h2{
+  margin-bottom:10px;
 }
 
-.card-content {
-  padding: 20px;
+.price{
+  color:#2563eb;
+  font-size:1.4rem;
+  font-weight:bold;
+  margin-bottom:10px;
 }
 
-.card-content h2 {
-  font-size: 1.3rem;
-  color: #111827;
-  margin-bottom: 15px;
+.stock{
+  color:gray;
+  margin-bottom:20px;
 }
 
-.details {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#111827;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
 }
 
-.price {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #2563eb;
+button:hover{
+  background:#2563eb;
 }
 
-.stock {
-  background: #dcfce7;
-  color: #166534;
-  padding: 5px 10px;
-  border-radius: 30px;
-  font-size: 0.85rem;
-}
-
-button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background: #111827;
-  color: white;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button:hover {
-  background: #2563eb;
-}
-
-a {
-  text-decoration: none;
-}
-
-@media (max-width: 768px) {
-  .page {
-    padding: 20px;
-  }
-
-  .hero h1 {
-    font-size: 2rem;
-  }
+a{
+  text-decoration:none;
 }
 </style>

@@ -1,20 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import HomePage from '../views/Homepage.vue'
+import ProductPage from '../views/ProductPage.vue'
 
-
-
-const routes = [
-    {
-    path: '/',
-    name : 'homepage',
-    component: HomePage 
-    },
-    
-]
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes: [
+    {
+      path: '/',
+      component: HomePage
+    },
+    {
+      path: '/product/:id',
+      component: ProductPage
+    }
+  ]
 })
 
 export default router
